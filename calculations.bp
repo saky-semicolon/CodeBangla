@@ -1,0 +1,11 @@
+chhap("--- CodeBangla Arithmetic Calculations ---")
+
+a = 25
+b = 10
+
+chhap(f"{a} + {b} = {a + b}")
+chhap(f"{a} - {b} = {a - b}")
+chhap(f"{a} * {b} = {a * b}")
+chhap(f"{a} / {b} = {a / b}")
+
+chhap("------------------------------------")

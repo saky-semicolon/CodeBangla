@@ -1,0 +1,11 @@
+# -*- coding: utf-8 -*-
+
+chhap("একটি সাধারণ লুপ")
+
+er_jonno i moddhe range(৫):
+    chhap(f"গণনা: {i}")
+
+chhap("বাংলা সংখ্যা পরীক্ষা করা হচ্ছে")
+shongkhya_ek = ১০
+shongkhya_dui = ২০
+chhap(f"{shongkhya_ek} + {shongkhya_dui} = {shongkhya_ek + shongkhya_dui}")

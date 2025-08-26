@@ -1,0 +1,129 @@
+Metadata-Version: 2.4
+Name: codebangla
+Version: 0.1.0
+Summary: A Python transpiler to write Python code using Bangla keywords.
+Home-page: https://github.com/gemini/codebangla
+Author: Gemini
+Author-email: gemini@google.com
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.6
+Description-Content-Type: text/markdown
+Requires-Dist: click
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# CodeBangla
+
+**CodeBangla** is a Python package that allows you to write Python code using Bangla keywords (in English transliteration). It is designed to help beginners, especially students in Bangladesh, to learn programming concepts without being intimidated by English-based syntax.
+
+This project transpiles `.bp` (BanglaPython) files into standard `.py` files, which can then be executed by the Python interpreter.
+
+## 🚀 Features
+
+- **Bangla Keywords**: Write Python using intuitive Bangla words (`jodi`, `noile`, `chhap`, `shuru`, etc.).
+- **Transpiler**: Converts your Bangla-Python code into clean, standard Python code.
+- **CLI Tool**: Run your `.bp` files directly from the command line.
+- **Number Conversion**: Automatically converts Bengali numerals (০, ১, ২...) to English numerals (0, 1, 2...).
+- **Safe Replacement**: Preserves strings, comments, and code structure by using Python's native tokenizer.
+
+## 📦 Installation
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/gemini/codebangla.git
+    cd codebangla
+    ```
+
+2.  **Install the package:**
+    ```bash
+    pip install .
+    ```
+
+## 📝 Usage
+
+You can use `codebangla` in two ways:
+
+### 1. Run a file directly
+
+Create a file with a `.bp` extension, for example, `hello.bp`:
+
+```python
+# hello.bp
+shuru main():
+    chhap("Hello from CodeBangla!")
+
+main()
+```
+
+Now, run it from your terminal:
+
+```bash
+codebangla run hello.bp
+```
+
+### 2. Compile a file
+
+You can also compile your `.bp` file into a standard `.py` file.
+
+```bash
+codebangla compile hello.bp
+```
+
+This will create a `hello.py` file in the same directory:
+
+```python
+# hello.py
+def main():
+    print("Hello from CodeBangla!")
+
+main()
+```
+
+You can specify an output file using the `-o` flag:
+
+```bash
+codebangla compile hello.bp -o output.py
+```
+
+## 🧪 Running Tests
+
+To run the included tests, first install the developer dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Then, run pytest:
+
+```bash
+pytest
+```
+
+## 🗺️ Keyword Mappings
+
+Here are some of the supported Bangla keywords and their Python equivalents:
+
+| Bangla      | Python   |
+|-------------|----------|
+| `chhap`     | `print`  |
+| `neoa`      | `input`  |
+| `jodi`      | `if`     |
+| `noile`     | `else`   |
+| `jotokkhon` | `while`  |
+| `shuru`     | `def`    |
+| `phiredao`  | `return` |
+| `sotti`     | `True`   |
+| `miththa`   | `False`  |
+| `er_jonno`  | `for`    |
+| `moddhe`    | `in`     |
+
+...and many more!

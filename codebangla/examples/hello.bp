@@ -1,0 +1,8 @@
+# -*- coding: utf-8 -*-
+
+shuru main():
+    chhap("Hello, Bangla Python!")
+    chhap("আমি বাংলায় কোড লিখছি!")
+
+jodi __name__ == "__main__":
+    main()
