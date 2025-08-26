@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
+"""
+This module contains the core mappings and constants for the CodeBangla transpiler.
 
-"""Bangla to Python keyword mappings and other constants."""
+It defines the translation from Bangla (in English transliteration) to native Python
+keywords, as well as the mapping for converting Bangla numerals to ASCII.
+"""
 
 import unicodedata
 
@@ -64,7 +68,9 @@ _BANGLA_NUMERALS = {
     '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9',
 }
 
-# Normalize keys to ensure consistent matching
+# Unicode characters can have multiple representations. Normalizing the keys
+# to NFC (Normalization Form C) ensures that matching is consistent, regardless
+# of how the source text was encoded.
 BANGLA_TO_ENGLISH_NUMERALS = {
     unicodedata.normalize('NFC', k): v for k, v in _BANGLA_NUMERALS.items()
 }
