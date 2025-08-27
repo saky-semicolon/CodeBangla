@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: codebangla
-Version: 0.2.0
+Version: 0.3.0
 Summary: Advanced Python transpiler for writing Python code using Bangla keywords
 Home-page: https://github.com/saky-semicolon/codebangla
 Author: CodeBangla Team
@@ -18,7 +18,6 @@ Classifier: Intended Audience :: Developers
 Classifier: Intended Audience :: Education
 Classifier: Operating System :: OS Independent
 Classifier: Programming Language :: Python :: 3
-Classifier: Programming Language :: Python :: 3.8
 Classifier: Programming Language :: Python :: 3.9
 Classifier: Programming Language :: Python :: 3.10
 Classifier: Programming Language :: Python :: 3.11

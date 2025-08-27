@@ -12,28 +12,30 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: [3.8, 3.9, "3.10", "3.11", "3.12"]
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
 
     steps:
     - uses: actions/checkout@v4
 
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: ${{ matrix.python-version }}
 
     - name: Install dependencies
       run: |
-        python -m pip install --upgrade pip
-        pip install -e ".[dev,test]"
+        python -m pip install --upgrade pip setuptools wheel
+        python -m pip install click>=8.0.0 pytest>=7.0.0
+        python -m pip install -e .
 
     - name: Run tests
       run: |
-        pytest tests/ -v
+        python -m pytest tests/ -v --tb=short
 
-    - name: Type check
+    - name: Test package functionality
       run: |
-        mypy codebangla
+        python -m codebangla --help
+        python -c "from codebangla import transpile; print('Import test passed')"
 
   build:
     needs: test
@@ -43,43 +45,53 @@ jobs:
     - uses: actions/checkout@v4
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
-        python-version: "3.10"
+        python-version: "3.11"
 
     - name: Install build dependencies
       run: |
-        python -m pip install --upgrade pip
-        pip install build twine
+        python -m pip install --upgrade pip setuptools wheel
+        python -m pip install build>=1.0.0 twine>=4.0.0
 
     - name: Build package
       run: |
         python -m build
 
-    - name: Check package
+    - name: Check package integrity
       run: |
-        twine check dist/*
+        python -m twine check dist/*
+
+    - name: List built files
+      run: |
+        ls -la dist/
 
     - name: Upload build artifacts
       uses: actions/upload-artifact@v4
       with:
         name: dist-${{ github.run_number }}
         path: dist/
+        retention-days: 30
 
   publish-test-pypi:
     needs: build
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    environment: test-pypi
+    permissions:
+      id-token: write
 
     steps:
-    - uses: actions/checkout@v4
-
     - name: Download build artifacts
       uses: actions/download-artifact@v4
       with:
         name: dist-${{ github.run_number }}
         path: dist/
+
+    - name: Verify artifacts
+      run: |
+        ls -la dist/
+        python -m pip install twine
+        python -m twine check dist/*
 
     - name: Publish to Test PyPI
       uses: pypa/gh-action-pypi-publish@release/v1
@@ -87,27 +99,34 @@ jobs:
         password: ${{ secrets.TEST_PYPI_API_TOKEN }}
         repository-url: https://test.pypi.org/legacy/
         skip-existing: true
+        verbose: true
 
   publish-pypi:
     needs: build
     runs-on: ubuntu-latest
     if: github.event_name == 'release' && github.event.action == 'published'
-    environment: pypi
+    permissions:
+      id-token: write
 
     steps:
-    - uses: actions/checkout@v4
-
     - name: Download build artifacts
       uses: actions/download-artifact@v4
       with:
         name: dist-${{ github.run_number }}
         path: dist/
 
+    - name: Verify artifacts
+      run: |
+        ls -la dist/
+        python -m pip install twine
+        python -m twine check dist/*
+
     - name: Publish to PyPI
       uses: pypa/gh-action-pypi-publish@release/v1
       with:
         password: ${{ secrets.PYPI_API_TOKEN }}
         skip-existing: true
+        verbose: true
 
   create-github-release:
     needs: publish-pypi

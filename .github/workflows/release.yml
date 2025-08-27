@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to release (e.g., 0.2.1)'
+        description: 'Version to release (e.g., 0.3.0)'
         required: true
         type: string
       release_type:
@@ -36,14 +36,15 @@ jobs:
         token: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
-        python-version: "3.10"
+        python-version: "3.11"
 
     - name: Install dependencies
       run: |
-        python -m pip install --upgrade pip
-        pip install -e ".[dev]"
+        python -m pip install --upgrade pip setuptools wheel
+        python -m pip install click>=8.0.0 pytest>=7.0.0
+        python -m pip install -e .
 
     - name: Configure Git
       run: |
@@ -58,9 +59,19 @@ jobs:
         # Update version in pyproject.toml
         sed -i 's/version = ".*"/version = "${{ github.event.inputs.version }}"/' pyproject.toml
 
+    - name: Verify version update
+      run: |
+        python -c "import codebangla; print(f'Updated version: {codebangla.__version__}')"
+        grep 'version = ' pyproject.toml
+
     - name: Run tests
       run: |
-        pytest tests/ -v
+        python -m pytest tests/ -v --tb=short
+
+    - name: Test CLI functionality
+      run: |
+        python -m codebangla --help
+        python -m codebangla --version
 
     - name: Update CHANGELOG
       run: |

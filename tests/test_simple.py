@@ -14,7 +14,7 @@ def test_basic_import():
     """Test that the basic module imports work."""
     import codebangla
     assert hasattr(codebangla, '__version__')
-    assert codebangla.__version__ == "0.2.0"
+    assert codebangla.__version__ == "0.3.0"
 
 def test_transpile_function():
     """Test the basic transpile function."""

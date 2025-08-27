@@ -19,23 +19,29 @@ jobs:
     - uses: actions/checkout@v4
 
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: ${{ matrix.python-version }}
 
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip setuptools wheel
-        python -m pip install click pytest
+        python -m pip install click>=8.0.0 pytest>=7.0.0
         python -m pip install -e .
 
     - name: Verify installation
       run: |
         python -c "import codebangla; print(f'CodeBangla version: {codebangla.__version__}')"
+        python -c "import codebangla.cli; print('CLI module imported successfully')"
+
+    - name: Test CLI functionality
+      run: |
+        python -m codebangla --help
+        python -m codebangla --version
 
     - name: Run tests
       run: |
-        python -m pytest tests/ -v
+        python -m pytest tests/ -v --tb=short
 
   build:
     runs-on: ubuntu-latest
@@ -45,20 +51,26 @@ jobs:
     - uses: actions/checkout@v4
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
-        python-version: "3.10"
+        python-version: "3.11"
 
     - name: Install build dependencies
       run: |
-        python -m pip install --upgrade pip setuptools wheel build
+        python -m pip install --upgrade pip setuptools wheel
+        python -m pip install build>=1.0.0 twine>=4.0.0
 
     - name: Build package
       run: |
         python -m build
+
+    - name: Check package integrity
+      run: |
+        python -m twine check dist/*
 
     - name: Upload build artifacts
       uses: actions/upload-artifact@v4
       with:
         name: dist-${{ github.run_number }}
         path: dist/
+        retention-days: 5
