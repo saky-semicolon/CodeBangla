@@ -26,29 +26,16 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip setuptools wheel
-        pip install click pytest pytest-cov
-        pip install -e .
+        python -m pip install click pytest
+        python -m pip install -e .
 
-    - name: Lint with flake8
-      continue-on-error: true
+    - name: Verify installation
       run: |
-        pip install flake8
-        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics --exclude=build,dist,*.egg-info || true
+        python -c "import codebangla; print(f'CodeBangla version: {codebangla.__version__}')"
 
-    - name: Test with pytest
+    - name: Run tests
       run: |
-        pytest tests/ -v
-
-    - name: Upload coverage to Codecov
-      if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.10'
-      continue-on-error: true
-      uses: codecov/codecov-action@v3
-      with:
-        token: ${{ secrets.CODECOV_TOKEN }}
-        file: ./coverage.xml
-        flags: unittests
-        name: codecov-umbrella
-        fail_ci_if_error: false
+        python -m pytest tests/ -v
 
   build:
     runs-on: ubuntu-latest
@@ -69,3 +56,9 @@ jobs:
     - name: Build package
       run: |
         python -m build
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: dist
+        path: dist/
