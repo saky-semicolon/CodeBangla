@@ -6,7 +6,7 @@ Home-page: https://github.com/saky-semicolon/codebangla
 Author: CodeBangla Team
 Author-email: CodeBangla Team <team@codebangla.org>
 Maintainer-email: CodeBangla Team <team@codebangla.org>
-License: MIT
+License-Expression: MIT
 Project-URL: Homepage, https://github.com/saky-semicolon/codebangla
 Project-URL: Documentation, https://codebangla.readthedocs.io
 Project-URL: Repository, https://github.com/saky-semicolon/codebangla

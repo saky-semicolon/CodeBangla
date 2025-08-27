@@ -7,7 +7,7 @@ name = "codebangla"
 version = "0.2.0"
 description = "Advanced Python transpiler for writing Python code using Bangla keywords"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 authors = [
     {name = "CodeBangla Team", email = "team@codebangla.org"}
 ]

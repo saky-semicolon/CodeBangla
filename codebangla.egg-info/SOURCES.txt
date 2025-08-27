@@ -6,6 +6,7 @@ codebangla/__init__.py
 codebangla/__main__.py
 codebangla/cli.py
 codebangla/mappings.py
+codebangla/py.typed
 codebangla/tokenizer.py
 codebangla/transpiler.py
 codebangla/utils.py
