@@ -1,0 +1,44 @@
+# .flake8 configuration for CodeBangla
+
+[flake8]
+max-line-length = 88
+extend-ignore = 
+    # E203: whitespace before ':' (conflicts with black)
+    E203,
+    # W503: line break before binary operator (conflicts with black)
+    W503,
+    # E501: line too long (handled by black)
+    E501
+
+exclude = 
+    .git,
+    __pycache__,
+    docs/source/conf.py,
+    build,
+    dist,
+    .eggs,
+    *.egg,
+    .venv,
+    venv,
+    .tox
+
+per-file-ignores =
+    # Tests can use longer lines and assert statements
+    tests/*:E501,S101
+    # __init__.py files can have unused imports
+    */__init__.py:F401
+    # Examples may have intentional issues for demonstration
+    examples/*:E402,F401
+
+# Enable specific warnings
+select = E,W,F,C
+
+# Complexity
+max-complexity = 10
+
+# Docstring conventions
+docstring-convention = google
+
+# Import order
+import-order-style = google
+application-import-names = codebangla

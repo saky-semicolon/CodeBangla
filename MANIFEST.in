@@ -1,0 +1,44 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include CONTRIBUTING.md
+include pyproject.toml
+include requirements.txt
+
+# Documentation
+recursive-include docs *.md *.rst *.txt
+recursive-include docs *.py
+
+# Examples
+recursive-include examples *.bp *.py *.md
+
+# Tests (for development)
+recursive-include tests *.py
+
+# Scripts
+recursive-include scripts *.sh *.py
+
+# Package data
+recursive-include codebangla *.py
+include codebangla/py.typed
+
+# Configuration files
+include .flake8
+include .gitignore
+include .pre-commit-config.yaml
+
+# Exclude development and build artifacts
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *.pyd
+global-exclude __pycache__
+global-exclude .git*
+global-exclude .pytest_cache
+global-exclude .coverage
+global-exclude htmlcov
+global-exclude .tox
+global-exclude .venv
+global-exclude venv
+global-exclude build
+global-exclude dist
+global-exclude *.egg-info

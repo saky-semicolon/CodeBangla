@@ -1,0 +1,31 @@
+# Coverage configuration
+[run]
+source = codebangla
+omit = 
+    */tests/*
+    */test_*
+    setup.py
+    */venv/*
+    */virtualenv/*
+    */.venv/*
+    */site-packages/*
+    */__pycache__/*
+
+[report]
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    raise AssertionError
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+
+show_missing = true
+skip_covered = false
+precision = 2
+
+[html]
+directory = htmlcov
+
+[xml]
+output = coverage.xml
