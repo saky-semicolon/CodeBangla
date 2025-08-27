@@ -1,0 +1,13 @@
+# A simple CodeBangla test program
+shuru greet(naam):
+    chhap(f"আসসালামু আলাইকুম, {naam}!")
+    phiredao sotti
+
+shuru main():
+    naam = "CodeBangla User"
+    success = greet(naam)
+    jodi success:
+        chhap("Program completed successfully!")
+
+jodi __name__ == "__main__":
+    main()

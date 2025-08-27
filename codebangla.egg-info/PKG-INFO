@@ -1,15 +1,26 @@
 Metadata-Version: 2.4
 Name: codebangla
-Version: 0.1.0
+Version: 0.1.1
 Summary: A Python transpiler to write Python code using Bangla keywords.
 Home-page: https://github.com/gemini/codebangla
 Author: Gemini
 Author-email: gemini@google.com
-Classifier: Programming Language :: Python :: 3
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Education
 Classifier: License :: OSI Approved :: MIT License
 Classifier: Operating System :: OS Independent
-Requires-Python: >=3.6
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.7
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Topic :: Software Development :: Compilers
+Classifier: Topic :: Software Development :: Localization
+Requires-Python: >=3.7
 Description-Content-Type: text/markdown
+License-File: LICENSE
 Requires-Dist: click
 Dynamic: author
 Dynamic: author-email
@@ -17,6 +28,7 @@ Dynamic: classifier
 Dynamic: description
 Dynamic: description-content-type
 Dynamic: home-page
+Dynamic: license-file
 Dynamic: requires-dist
 Dynamic: requires-python
 Dynamic: summary
@@ -27,12 +39,15 @@ Dynamic: summary
 
 This project transpiles `.bp` (BanglaPython) files into standard `.py` files, which can then be executed by the Python interpreter.
 
+## ⚠️ Known Issues
+
+-   **Numeral Conversion**: The automatic conversion of Bengali numerals (e.g., `১২৩`) to English numerals (`123`) is currently **not working** due to a deep, unresolved issue in the tokenization process. All other features are functional.
+
 ## 🚀 Features
 
 - **Bangla Keywords**: Write Python using intuitive Bangla words (`jodi`, `noile`, `chhap`, `shuru`, etc.).
 - **Transpiler**: Converts your Bangla-Python code into clean, standard Python code.
 - **CLI Tool**: Run your `.bp` files directly from the command line.
-- **Number Conversion**: Automatically converts Bengali numerals (০, ১, ২...) to English numerals (0, 1, 2...).
 - **Safe Replacement**: Preserves strings, comments, and code structure by using Python's native tokenizer.
 
 ## 📦 Installation
@@ -45,7 +60,7 @@ This project transpiles `.bp` (BanglaPython) files into standard `.py` files, wh
 
 2.  **Install the package:**
     ```bash
-    pip install .
+    pip install -e .
     ```
 
 ## 📝 Usage
@@ -78,21 +93,7 @@ You can also compile your `.bp` file into a standard `.py` file.
 codebangla compile hello.bp
 ```
 
-This will create a `hello.py` file in the same directory:
-
-```python
-# hello.py
-def main():
-    print("Hello from CodeBangla!")
-
-main()
-```
-
-You can specify an output file using the `-o` flag:
-
-```bash
-codebangla compile hello.bp -o output.py
-```
+This will create a `hello.py` file in the same directory.
 
 ## 🧪 Running Tests
 
