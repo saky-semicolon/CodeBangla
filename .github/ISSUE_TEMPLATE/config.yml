@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 GitHub Discussions
+    url: https://github.com/saky-semicolon/codebangla/discussions
+    about: Ask questions and discuss with the community
+  - name: 📚 Documentation
+    url: https://codebangla.readthedocs.io
+    about: Browse the official documentation
+  - name: 🔒 Security Issues
+    url: https://github.com/saky-semicolon/codebangla/security/advisories/new
+    about: Report security vulnerabilities privately

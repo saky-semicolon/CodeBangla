@@ -7,7 +7,7 @@ name = "codebangla"
 version = "0.2.0"
 description = "Advanced Python transpiler for writing Python code using Bangla keywords"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = {text = "MIT"}
 authors = [
     {name = "CodeBangla Team", email = "team@codebangla.org"}
 ]
@@ -19,7 +19,6 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: Education",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
@@ -92,6 +91,7 @@ Changelog = "https://github.com/saky-semicolon/codebangla/blob/main/CHANGELOG.md
 
 [project.scripts]
 codebangla = "codebangla.cli:main"
+bp = "codebangla.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["codebangla*"]

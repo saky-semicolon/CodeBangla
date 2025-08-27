@@ -3,6 +3,7 @@ README.md
 pyproject.toml
 setup.py
 codebangla/__init__.py
+codebangla/__main__.py
 codebangla/cli.py
 codebangla/mappings.py
 codebangla/tokenizer.py
@@ -12,6 +13,8 @@ codebangla.egg-info/PKG-INFO
 codebangla.egg-info/SOURCES.txt
 codebangla.egg-info/dependency_links.txt
 codebangla.egg-info/entry_points.txt
+codebangla.egg-info/not-zip-safe
 codebangla.egg-info/requires.txt
 codebangla.egg-info/top_level.txt
+tests/test_advanced.py
 tests/test_transpile.py
