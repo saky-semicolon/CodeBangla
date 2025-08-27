@@ -76,14 +76,15 @@ jobs:
 
     - name: Create GitHub Release
       id: create_release
-      uses: actions/create-release@v1
+      uses: softprops/action-gh-release@v1
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         tag_name: v${{ github.event.inputs.version }}
-        release_name: CodeBangla v${{ github.event.inputs.version }}
+        name: CodeBangla v${{ github.event.inputs.version }}
         draft: false
         prerelease: ${{ github.event.inputs.prerelease }}
+        generate_release_notes: true
         body: |
           ## CodeBangla v${{ github.event.inputs.version }}
           
@@ -123,4 +124,4 @@ jobs:
 
     outputs:
       release_id: ${{ steps.create_release.outputs.id }}
-      upload_url: ${{ steps.create_release.outputs.upload_url }}
+      release_url: ${{ steps.create_release.outputs.url }}
