@@ -84,9 +84,8 @@ upload: clean build
 upload-test: clean build
 	python -m twine upload --repository testpypi dist/*
 
-release: clean
-	python setup.py sdist bdist_wheel
-	twine upload dist/*
+release: clean build
+	python -m twine upload dist/*
 
 # Pre-commit hooks
 pre-commit-install:

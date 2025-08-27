@@ -34,7 +34,7 @@ CLI Usage:
     $ codebangla repl
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __author__ = "CodeBangla Team"
 __email__ = "team@codebangla.org"
 __license__ = "MIT"
