@@ -21,4 +21,4 @@ sphinx-rtd-theme>=2.0.0
 myst-parser>=2.0.0
 
 # Type stubs
-types-setuptools>=69.0.0
+types-setuptools>=84.2.0.20261204
